@@ -9,8 +9,8 @@ on:
 jobs:
   build:
 
-    #runs-on: ubuntu-latest
-    runs-on: Linux
+    runs-on: ubuntu-latest
+    #runs-on: Linux
 
     steps:
     - uses: actions/checkout@v3
