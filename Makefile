@@ -3,7 +3,7 @@ all:
 	g++ -std=c++17 helloTest.cpp -lcppunit -o helloTest
 
 test:
-	chmod 777 hello
+	chmod +x hello
 	./helloTest
 
 clean:
