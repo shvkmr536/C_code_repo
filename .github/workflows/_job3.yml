@@ -13,8 +13,8 @@ jobs:
     name: My first job
     my_second_job:
     name: My second job
-    #runs-on: ubuntu-latest
-    runs-on: Linux
+    runs-on: ubuntu-latest
+    #runs-on: Linux
 
     steps:
     - uses: actions/checkout@v3
