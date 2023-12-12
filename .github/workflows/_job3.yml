@@ -6,13 +6,8 @@ on:
   pull_request:
     branches: [ "main" ]
 
-#jobs:
-  #build:
 jobs:
-    my_first_job:
-    name: My first job
-    my_second_job:
-    name: My second job
+  build:
     runs-on: ubuntu-latest
     #runs-on: Linux
 
