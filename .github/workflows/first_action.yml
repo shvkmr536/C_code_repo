@@ -1,11 +1,5 @@
 name: first_workflow
-
-on:
-  push:
-    branches: [ "feature" ]
-  pull_request:
-    branches: [ "feature" ]
-
+on: workflow_dispatch
 jobs:
   first_job:
     runs-on: ubuntu-latest
