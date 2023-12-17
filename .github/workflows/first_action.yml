@@ -1,17 +1,9 @@
-name: job2
-
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
+name: first_workflow
+on: workflow_dispatch
 jobs:
-  build:
-
-    #runs-on: ubuntu-latest
-    runs-on: Linux
-
+  first_job:
+    runs-on: ubuntu-latest
+    #runs-on: Linux
     steps:
     - uses: actions/checkout@v3
     - name: install cppunit
