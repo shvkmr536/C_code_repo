@@ -1,0 +1,3 @@
+[submodule "application_repo"]
+	path = application_repo
+	url = https://github.com/shvkmr536/application_repo
