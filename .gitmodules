@@ -1,3 +1,6 @@
 [submodule "application_repo"]
 	path = application_repo
 	url = https://github.com/shvkmr536/application_repo
+[submodule "child"]
+	path = child
+	url = https://github.com/shvkmr536/SampleWebApp.git
