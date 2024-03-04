@@ -13,6 +13,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
+      with:
+          submodules: recursive
     - name: install cppunit
       run: sudo apt install -y libcppunit-dev
     - name: configure
@@ -22,6 +24,9 @@ jobs:
     - name: make test
       run: make test
     - name: List  files & dir
-      run: ls -lrt
+      run: |
+           ls -lrt
+           cd application_repo
+           ls -lrt
 #   - name: make distcheck
 #     run: make distcheck
