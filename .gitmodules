@@ -7,3 +7,6 @@
 [submodule "moduele_2/repo"]
 	path = moduele_2/repo
 	url = https://github.com/shvkmr536/SampleWebApp.git
+[submodule "tree/master/EKS-TF"]
+        path = tree/master/EKS-TF
+        url = https://github.com/shvkmr536/End-to-End-Kubernetes-DevSecOps-Tetris-Project/tree/master/EKS-TF
