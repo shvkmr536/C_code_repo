@@ -10,3 +10,6 @@
 [submodule "terraform"]
 	path = tree/repo/EKS-TF
         url = https://github.com/shvkmr536/End-to-End-Kubernetes-DevSecOps-Tetris-Project.git
+#***[submodule "tree/master/EKS-TF"]
+#	path = tree/master/EKS-TF
+#	url = https://github.com/shvkmr536/End-to-End-Kubernetes-DevSecOps-Tetris-Project.git
