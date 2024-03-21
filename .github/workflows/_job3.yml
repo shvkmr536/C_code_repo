@@ -26,7 +26,6 @@ jobs:
     - name: List files & dir
       run: |
            ls -lrt
-           cd application_repo
-           ls -lrt
+           ls -lrt moduele_2/repo/ application_repo/ tree/master/EKS-TF/
 #   - name: make distcheck
 #     run: make distcheck
