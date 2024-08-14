@@ -1,0 +1,23 @@
+{
+	"data": {
+		"polaris": {
+			"application": {
+				"name": "C_code_repo"
+			},
+			"project": {
+				"name": "C_code_repo"
+			},
+			"branch": {
+				"name": "main"
+			},
+			"assessment": {
+				"types": [
+					"SCA",
+					"SAST"
+				]
+			},
+			"serverurl": "https://polaris.synopsys.com/",
+			"accesstoken": ""
+		}
+	}
+}
