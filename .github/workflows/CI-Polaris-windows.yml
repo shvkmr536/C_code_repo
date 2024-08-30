@@ -1,69 +1,50 @@
-name: CI-Polaris-windows 
-on: 
+# example workflow for Polaris scans using the Bridge CLI
+name: polaris-bridge-cli-windows
+on:
   push:
     branches: [ main, master, develop, stage, release ]
   pull_request:
-    branches: [ main, master, develop, stage, release ] 
+    branches: [ main, master, develop, stage, release ]
   workflow_dispatch:
 jobs:
-  polaris-scan:
-    runs-on: [ windows-latest ]
+  polaris:
+    runs-on: ubuntu-latest
+    env:
+      BRIDGE_POLARIS_SERVERURL: ${{ secrets.POLARIS_SERVERURL }}
+      BRIDGE_POLARIS_ACCESSTOKEN: ${{ secrets.POLARIS_ACCESSTOKEN }}
+      BRIDGE_POLARIS_ASSESSMENT_TYPES: 'SAST,SCA'
+      BRIDGE_POLARIS_APPLICATION_NAME: ${{ github.event.repository.name }}
+      BRIDGE_POLARIS_PROJECT_NAME: ${{ github.event.repository.name }}
+      BRIDGE_POLARIS_BRANCH_NAME: ${{ github.event.ref_name }}
     steps:
-      - name: Checkout Source
-        uses: actions/checkout@v3
-      - name: Polaris Full Scan
-        if: ${{ github.event_name != 'pull_request' }}
-        uses: synopsys-sig/synopsys-action@v1.11.0
-        with:
-          polaris_server_url: ${{ vars.POLARIS_SERVER_URL }}
-          polaris_access_token: ${{ secrets.POLARIS_ACCESS_TOKEN }}
-          polaris_application_name: ${{ github.event.repository.name }}
-          polaris_project_name: ${{ github.event.repository.name }}
-          polaris_assessment_types: "SCA,SAST"
-          # project_directory: ${{ vars.PROJECT_DIRECTORY }}
-          ### Uncomment below configuration for source code upload 
-          # polaris_assessment_mode: "SOURCE_UPLOAD"
-          # project_source_archive: ${{ vars.PROJECT_SOURCE_ARCHIVE }}
-          # project_source_excludes: ${{ vars.PROJECT_SOURCE_EXCLUDES }} # Accepts Multiple Values
-          # project_source_preserveSymLinks: true
-          ### Uncomment below configuration if Synopsys Bridge diagnostic files needs to be uploaded
-          # include_diagnostics: true
-          ### SARIF report generation and upload to GitHub Adavanced Security Tab: Uncomment below to enable
-          # polaris_reports_sarif_create: true  
-          # polaris_reports_sarif_file_path: '/Users/tmp/report.sarif.json' # File path (including file name) where SARIF report is created.
-          # polaris_reports_sarif_severities: "CRITICAL,HIGH"
-          # polaris_reports_sarif_groupSCAIssues: true 
-          # polaris_reports_sarif_issue_types: 'SCA, SAST' 
-          # polaris_upload_sarif_report: true 
-          # github_token: ${{ secrets.GITHUB_TOKEN }} # Required when polaris_upload_sarif_report is set as true
-          ### Signature scan
-          #polaris_test_sca_type: "SCA-SIGNATURE"
-          ### Uncomment below to add arbitrary CL parameters
-          # blackduck_search_depth: 2
-          # blackduck_args: '--detect.diagnostic=true'
-          # blackduck_config_path: '/Users/Config/application.properties'
-          # coverity_build_command: mvn clean install
-          # coverity_clean_command: mvn clean
-          # coverity_config_path: /Users/Config/coverity.yml
-          # coverity_args: --config-override capture.build.build-command=mvn install
-      - name: Polaris PR Scan
-        if: ${{ github.event_name == 'pull_request' }}
-        uses: synopsys-sig/synopsys-action@v1.11.0
-        with:
-          polaris_server_url: ${{ vars.POLARIS_SERVER_URL }}
-          polaris_access_token: ${{ secrets.POLARIS_ACCESS_TOKEN }}
-          polaris_application_name: ${{ github.event.repository.name }}
-          polaris_project_name: ${{ github.event.repository.name }}
-          polaris_assessment_types: "SCA,SAST"
-          # project_directory: ${{ vars.PROJECT_DIRECTORY }}
-          ### Uncomment below configuration for source code upload 
-          # polaris_assessment_mode: "SOURCE_UPLOAD"
-          # project_source_archive: ${{ vars.PROJECT_SOURCE_ARCHIVE }}
-          # project_source_excludes: ${{ vars.PROJECT_SOURCE_EXCLUDES }} # Accepts Multiple Values
-          # project_source_preserveSymLinks: true
-          ### Below configuration is used to enable feedback from Polaris security testing as pull request comment
-          polaris_prComment_enabled: true 
-          github_token: ${{ secrets.GITHUB_TOKEN }} 
-          # Mandatory when polaris_prComment_enabled is set to 'true'
-          ### Uncomment below configuration if Synopsys Bridge diagnostic files needs to be uploaded
-          # include_diagnostics: true
+    - name: Checkout Source
+      uses: actions/checkout@v3
+    - name: Setup Java JDK
+      uses: actions/setup-java@v3
+      with:
+        java-version: 17
+        distribution: microsoft
+        cache: maven
+    - name: Polaris Full Scan
+      if: ${{ github.event_name != 'pull_request' }}
+      run: |
+        curl -fLsS -o bridge.zip ${{ vars.BRIDGECLI_LINUX64 }} && unzip -qo -d $RUNNER_TEMP bridge.zip && rm -f bridge.zip
+        $RUNNER_TEMP/synopsys-bridge --stage polaris
+    - name: Polaris PR Scan
+      if: ${{ github.event_name == 'pull_request' }}
+      run: |
+        curl -fLsS -o bridge.zip ${{ vars.BRIDGECLI_LINUX64 }} && unzip -qo -d $RUNNER_TEMP bridge.zip && rm -f bridge.zip
+        $RUNNER_TEMP/synopsys-bridge --stage polaris \
+            polaris.prcomment.enabled=true \
+            polaris.branch.parent.name=${{ github.event.base_ref }} \
+            github.repository.branch.name=${{ github.ref_name }} \
+            github.repository.name=${{ github.event.repository.name }} \
+            github.repository.owner.name=${{ github.repository_owner }} \
+            github.repository.pull.number=${{ github.event.number }} \
+            github.user.token=${{ secrets.GITHUB_TOKEN }}
+#    - name: Save Logs
+#      if: always()
+#      uses: actions/upload-artifact@v3
+#      with:
+#        name: bridge-logs
+#        path: ${{ github.workspace }}/.bridge
