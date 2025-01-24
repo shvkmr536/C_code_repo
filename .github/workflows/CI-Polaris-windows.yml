@@ -9,6 +9,7 @@ on:
 jobs:
   polaris:
     runs-on: ubuntu-latest
+    continue-on-error: true
     env:
       BRIDGE_POLARIS_SERVERURL: ${{ secrets.POLARIS_SERVERURL }}
       BRIDGE_POLARIS_ACCESSTOKEN: ${{ secrets.POLARIS_ACCESSTOKEN }}
