@@ -6,8 +6,3 @@
         path = app/jenkins
         url = https://github.com/shvkmr536/JCASC-jobsl.git
         branch = develop
-
-[submodule "app/jenkins"]
-	path = app/jenkins
-	url = https://github.com/shvkmr536/JCASC-jobsl.git
-	branch = develop
