@@ -1,13 +1,9 @@
 [submodule "application_repo"]
 	path = application_repo
-	url = https://github.com/shvkmr536/application_repo
+	url = https://github.com/shvkmr536/application_repo.git
         branch = feature
-[submodule "child"]
-	path = child
-	url = https://github.com/shvkmr536/SampleWebApp.git
-[submodule "moduele_2/repo"]
-	path = moduele_2/repo
-	url = https://github.com/shvkmr536/SampleWebApp.git
-[submodule "terraform"]
-	path = tree/repo/EKS-TF
-        url = https://github.com/shvkmr536/End-to-End-Kubernetes-DevSecOps-Tetris-Project.git
+[submodule "JCASC-jobsl"]
+        path = app/jenkins
+        url = https://github.com/shvkmr536/JCASC-jobsl.git
+        branch = develop
+
