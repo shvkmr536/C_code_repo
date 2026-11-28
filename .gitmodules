@@ -1,6 +1,7 @@
 [submodule "application_repo"]
 	path = application_repo
 	url = https://github.com/shvkmr536/application_repo
+        branch = feature
 [submodule "child"]
 	path = child
 	url = https://github.com/shvkmr536/SampleWebApp.git
@@ -10,6 +11,3 @@
 [submodule "terraform"]
 	path = tree/repo/EKS-TF
         url = https://github.com/shvkmr536/End-to-End-Kubernetes-DevSecOps-Tetris-Project.git
-#***[submodule "tree/master/EKS-TF"]
-#	path = tree/master/EKS-TF
-#	url = https://github.com/shvkmr536/End-to-End-Kubernetes-DevSecOps-Tetris-Project.git
